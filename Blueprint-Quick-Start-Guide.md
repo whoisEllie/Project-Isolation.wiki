@@ -8,4 +8,8 @@ To get started with Project Isolation you'll need the following:
 * A C++ project in UE4 (If you created your project as BP Only, don't worry! It's possible to [switch over to a C++ project](https://allarsblog.com/2015/11/05/converting-bp-project-to-cpp/))
 * git installed on your computer (not strictly necessary, only if you want easier version control)
 
+The first thing you'll want to do is to create a project if you haven't already. Make sure to do this with the C++ starter project (hence, the requirement for an IDE). This will create a `/Source/MyGameName` folder in your `MyGameName/` folder (so the path would be `MyGameName/Source/MyGameName`. Inside this directory, you may see 2 folders: `Private` and `Public`. These correspond to the folders backed up in this repository, and they include the header and C++ files for the provided classes. If the folders exist and have files in them (i.e. you've already created C++ classes and sorted them into these 2 folders), you can move the .h and .cpp folders into their respective folders. If the folders don't exist (or are empty, if so you can delete them), then you can just drag and drop the `Private` and `Public` folders into `Source/YourGameName` and boom! That's all the C++ that you need to deal with :)
+
+
+
 ### WIP
