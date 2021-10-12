@@ -4,7 +4,7 @@ Welcome to the class overview for project isolation! This is a set of documents 
 
 ### Classes:
 
-SCharacter
+[SCharacter](https://github.com/whoisEllie/isolation-game/wiki/SCharacter-class-overview)
 
 SWeaponBase
 
