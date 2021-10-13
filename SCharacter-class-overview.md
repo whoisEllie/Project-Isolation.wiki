@@ -38,33 +38,33 @@
 ***
 ### Variables
 
-* `USkeletalMeshComponent* meshComp;`
+* `USkeletalMeshComponent* meshComp;` - `meshComp` is the mesh used for the player's hands. As `SCharacter` is built off of UE4's base `Character` class, it already comes with a mesh slot, which could in theory be used for a hands mesh. However, this slot is not set up to receive input from the mouse, and is best reserved for use with a full mesh in a third person setting. If you'd like to use a dual mesh system, it's recommended to use the `Character` mesh for the Third-person mesh, and to use `meshComp` for your First-person arms. Mesh can be adjusted in Blueprint.
 
-* `UCameraComponent* cameraComp;`
+* `UCameraComponent* cameraComp;` - `cameraComp` is the component for the First-person camera. It's position and additional details are editable in Blueprint.
 
-* `USpringArmComponent* springArmComp;`
+* `USpringArmComponent* springArmComp;` - `springArmComp` is the `RootComponent` of the `SCharacter` class. It receives the input from the mouse that we need to rotate the camera. It's length is set to `0.0f` in Blueprint, as we're using it for a First-person camera rather an a Third-person one. Details adjusted in Blueprints.
 
-* `TSubclassOf<ASWeaponBase> primaryWeapon;`
+* `TSubclassOf<ASWeaponBase> primaryWeapon;` - `primaryWeapon` keeps track of the player's, well, primary weapon. This variable needs to be updated if the player picks up a new weapon that you want to be 'permanent', i.e. stay in the player's inventory if they switch to another weapon, such as a pistol. If this variable is not updated, the player will be returned to their previous weapon when they hit '1', or whatever input you have set to call `SwapToPrimary`. Currently set in Blueprints.
 
-* `TSubclassOf<ASWeaponBase> secondaryWeapon;`
+* `TSubclassOf<ASWeaponBase> secondaryWeapon;` - `secondaryWeapon` keeps track of the player's, well, secondary weapon. This variable needs to be updated if the player picks up a new weapon that you want to be 'permanent', i.e. stay in the player's inventory if they switch to another weapon, such as a rifle. If this variable is not updated, the player will be returned to their previous weapon when they hit '2', or whatever input you have set to call `SwapToSecondary`. Currently set in Blueprints.
 
-* `ASWeaponBase* currentWeapon;`
+* `ASWeaponBase* currentWeapon;` - `currentWeapon` is a reference to the weapon the player is currently holding in their hands. It is used to call functions such as `StartFire` and `Reload` within the currently equipped weapon, and is updated with the `UpdateWeapon` function.
 
-* `bool isCrouching;`
+* `bool isCrouching;` - `isCrohcbing` is an internal variable to keep track of the player's movement state.
 
-* `bool isSprinting;`
+* `bool isSprinting;` - `isSprinting` is an internal variable to keep track of the player's movement state.
 
-* `float finalCapsuleHalfHeight;`
+* `float finalCapsuleHalfHeight;` - `finalCapsuleHalfHeight` is the target half-height for the capsule which the player will move to. Set in Blueprints.
 
-* `float defaultCapsuleHalfHeight;`
+* `float defaultCapsuleHalfHeight;` - `defaultCapsuleHalfHeight` is the default height of the player. This is determined by the height of the `CapsuleComponent` in Blueprints, and set on `EventContruct`.
 
-* `float crouchSpeed;`
+* `float crouchSpeed;` - `crouchSpeed` is the speed at which the player should crouch (i.e. the interpolation speed between `defaultCapsuleHalfHeight` and `finalCapsuleHalfHeight`). Set in Blueprints.
 
-* `float sprintSpeed;`
+* `float sprintSpeed;` - `sprintSpeed` is the movement speed of the player while in the sprinting state. Set in Blueprints.
 
-* `float walkSpeed;`
+* `float walkSpeed;` - `walkSpeed` is the movement speed of the player while in the walking state. Set in Blueprints.
 
-* `float crouchMovementSpeed;`
+* `float crouchMovementSpeed;` - `crouchMovementSpeed` is the movement speed of the player while in the crouching state. Set in Blueprints.
 
 ### Uses
 
