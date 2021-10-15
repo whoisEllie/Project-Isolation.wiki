@@ -16,7 +16,7 @@
     * Now that we know that we _can_ fire, we can set up the parameters we need to successfully execute the function. This takes the form of vector calculations. We start with 3 variables - `traceStart`, `traceStartRotation` and `lengthMultiplier`, where `traceStart` and `traceStartRotation` are derived from the `meshComp` socket of name `muzzleSocketName`. We then calculate the vector direction of the muzzle, derived from `traceStartRotation`, and essentially 'move it forward' by distance `lengthMultiplier`. This leaves us with a start point (`traceStart`) and an end point (`traceEnd`) between which to draw our line trace. This is also where we subtract one from our weapon's loaded ammunition.
     * Finally, we can actually fire the shot. We do this using a line trace, executed with unreal's `LineTraceSingleByChannel()` function. We call this within the condition of the if statement as there's no point in executing all the following code (such as applying damage) 
  
-* `void Reload();`
+* `void Reload();` - `Reload` is not as explicit as it might first appear. This is not the function where we actually update the weapon's ammunition. This is down to our weapon animations - we want these to play _before_ we actually update the ammunition in the weapon, so that if the player switches weapons during a reload (it's best not to restrict this, so players can switch weapons when they need to) their weapon isn't reloaded. Essentially, we don't want the player to be able to press reload, have the ammunition updated, and _then_ play the reload animation, as this lets the players press reload, and then potentially swap weapons while the original weapon remains reloaded.
 
 * `void UpdateAmmo();`
 
