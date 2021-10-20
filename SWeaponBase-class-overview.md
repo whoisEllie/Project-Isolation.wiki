@@ -20,10 +20,81 @@
 
 * `void UpdateAmmo();` - `UpdateAmmo` is a, conceptually at least, very simple function. Called after the animation we play in `Reload` finishes, `UpdateAmmo`, well, updates the ammunition values within `SCharacterController`, and hence, within the weapon itself (which accesses those values). This gains complexity when we introduce the ability for guns to have chambered rounds or not - If they do, we raise the maximum amount of bullets in the gun to 1 more than the regular value, but the amount the player can reload in one go is still just the regular value, meaning reloading from empty won't allow the player to load the whole clip plus a shot in the chamber, as it would in real life.
 
-* `void EnableFire();` - `EnableFire` is a small function we can call to after reloading finishes to enable firing again.
+* `void EnableFire();` - `EnableFire` is a small function we can call to after reloading finishes to enable the player's ability to fire again.
 
 ***
 ### Variables
+
+* `bool bCanFire;` - The variable we use to keep track of whether the player can fire or not, this *must* be true for `Fire` to execute.
+
+* `bool bAutomaticFire;`
+
+* `bool bIsReloading;`
+
+* `float rateOfFire;`
+
+* `bool bCanBeChambered;`
+
+* `FName weaponAttachmentSocketName;`
+
+* `FName muzzleSocketName;`
+
+* `FVector traceStart;`
+
+* `FRotator traceStartRotation;`
+
+* `FVector traceDirection;`
+
+* `FVector traceEnd;`
+
+* `float lengthMultiplier;`
+
+* `FCollisionQueryParams queryParams;`
+
+* `FHitResult hit;`
+
+* `float baseDamage;`
+
+* `float headshotMultiplier;`
+
+* `float finalDamage;`
+
+* `TSubclassOf<UDamageType> damageType;`
+
+* `UPhysicalMaterial* normalDamageSurface;`
+
+* `UPhysicalMaterial* headshotDamageSurface;`
+
+* `UPhysicalMaterial* groundSurface;`
+
+* `UPhysicalMaterial* rockSurface;`
+
+* `UNiagaraSystem* enemyHitEffect;`
+
+* `UNiagaraSystem* groundHitEffect;`
+
+* `UNiagaraSystem* rockHitEffect;`
+
+* `UNiagaraSystem* defaultHitEffect;`
+
+* `float animTime;`
+
+* `bool bWaitForAnim;`
+
+* `UAnimMontage* fireMontage;`
+
+* `UAnimMontage* reloadMontage;`
+
+* `UAnimMontage* emptyReloadMontage;`
+
+* `float weaponDegredationRate;`
+
+* `FTimerHandle shotDelay;`
+
+* `FTimerHandle animationWaitDelay;`
+
+* `FTimerHandle reloadingDelay;`
+
 
 ***
 ### Uses
