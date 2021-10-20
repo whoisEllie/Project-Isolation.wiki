@@ -27,17 +27,17 @@
 
 * `bool bCanFire;` - The variable we use to keep track of whether the player can fire or not, this *must* be true for `Fire` to execute.
 
-* `bool bAutomaticFire;`
+* `bool bAutomaticFire;` - `bAutomaticFire` determines whether the weapon will be automatic, or use a semi-auto/not-auto (what's the proper name for that?) system. If it's true, the timer we set in `StartFire` will be set to looping. Set in Blueprints.
 
-* `bool bIsReloading;`
+* `bool bIsReloading;` - A simple variable to keep track of whether the weapon is currently in its reloading state or not.
 
-* `float rateOfFire;`
+* `float rateOfFire;` - `rateOfFire` determines the time between shots on an automatic weapon (i.e. when `bAutomaticFire` is set to true). Set in Blueprints.
 
-* `bool bCanBeChambered;`
+* `bool bCanBeChambered;` - `bCanBeChambered` determines the functionality of the `Reload` function. If a weapon can be chambered, it allows it to hold one bullet more than its magazine capacity (simulating a bullet being in the chamber). In the case of a chambered weapon (`bCanBeChambered` is true), the player will reload to a full clip if the weapon is empty, and will reload to a full clip + 1 if there is at least 1 bullet still in the weapon. If this is turned off, then the weapon reloads 'normally', i.e. has a maximum clip size, and each reload will fill that up as much as possible with the remaining ammunition.
 
-* `FName weaponAttachmentSocketName;`
+* `FName weaponAttachmentSocketName;` - A necessary variable, this determines which socket on the `meshComp` found in your `SCharacter` blueprint the weapon will attack to. Set in Blueprints.
 
-* `FName muzzleSocketName;`
+* `FName muzzleSocketName;` - The name of the socket located at the muzzle, this is used for muzzle flash particle effects and the spawning of the line trace. Make sure this is oriented correctly, otherwise the line trace will spawn facing up/down and the weapon will not be usable. Can be debugged with `bShowDebug`
 
 * `FVector traceStart;`
 
