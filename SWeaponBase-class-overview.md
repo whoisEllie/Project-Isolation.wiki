@@ -99,4 +99,4 @@
 ***
 ### Uses
 
-# WIP
+`SWeaponBase` is the foundational platform for any weapons you may wish to build. It's flexible and adaptable, able to be used for a wide range of weapons. It's designed to act as a parent class - any new weapons you'd like to make can be created as a child of this class, and then have their variables set accordingly. Note that this class is not yet fully complete - it needs to gain support for shotgun-type weapons, a dynamic system to interface with `SCharacterController` and the ability to call animations in `SCharacter`.
