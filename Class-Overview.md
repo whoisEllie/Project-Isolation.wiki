@@ -4,8 +4,8 @@ Welcome to the class overview for project isolation! This is a set of documents 
 
 ### Classes:
 
-[SCharacter](https://github.com/whoisEllie/isolation-game/wiki/SCharacter-class-overview)
+* [SCharacter](https://github.com/whoisEllie/isolation-game/wiki/SCharacter-class-overview)
 
-SWeaponBase
+* [SWeaponBase](https://github.com/whoisEllie/isolation-game/wiki/SWeaponBase-class-overview)
 
-SCharacterController
+* SCharacterController
