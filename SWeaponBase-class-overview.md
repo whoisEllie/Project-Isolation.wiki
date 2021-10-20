@@ -27,73 +27,73 @@
 
 * `bool bCanFire;` - The variable we use to keep track of whether the player can fire or not, this *must* be true for `Fire` to execute.
 
-* `bool bAutomaticFire;` - `bAutomaticFire` determines whether the weapon will be automatic, or use a semi-auto/not-auto (what's the proper name for that?) system. If it's true, the timer we set in `StartFire` will be set to looping. Set in Blueprints.
+* `bool bAutomaticFire;` - `bAutomaticFire` determines whether the weapon will be automatic, or use a semi-auto/not-auto (what's the proper name for that?) system. If it's true, the timer we set in `StartFire` will be set to looping. Set in Blueprint.
 
 * `bool bIsReloading;` - A simple variable to keep track of whether the weapon is currently in its reloading state or not.
 
-* `float rateOfFire;` - `rateOfFire` determines the time between shots on an automatic weapon (i.e. when `bAutomaticFire` is set to true). Set in Blueprints.
+* `float rateOfFire;` - `rateOfFire` determines the time between shots on an automatic weapon (i.e. when `bAutomaticFire` is set to true). Set in Blueprint.
 
 * `bool bCanBeChambered;` - `bCanBeChambered` determines the functionality of the `Reload` function. If a weapon can be chambered, it allows it to hold one bullet more than its magazine capacity (simulating a bullet being in the chamber). In the case of a chambered weapon (`bCanBeChambered` is true), the player will reload to a full clip if the weapon is empty, and will reload to a full clip + 1 if there is at least 1 bullet still in the weapon. If this is turned off, then the weapon reloads 'normally', i.e. has a maximum clip size, and each reload will fill that up as much as possible with the remaining ammunition.
 
-* `FName weaponAttachmentSocketName;` - A necessary variable, this determines which socket on the `meshComp` found in your `SCharacter` blueprint the weapon will attack to. Set in Blueprints.
+* `FName weaponAttachmentSocketName;` - A necessary variable, this determines which socket on the `meshComp` found in your `SCharacter` blueprint the weapon will attack to. Set in Blueprint.
 
-* `FName muzzleSocketName;` - The name of the socket located at the muzzle, this is used for muzzle flash particle effects and the spawning of the line trace. Make sure this is oriented correctly, otherwise the line trace will spawn facing up/down and the weapon will not be usable. Can be debugged with `bShowDebug`
+* `FName muzzleSocketName;` - The name of the socket located at the muzzle, this is used for muzzle flash particle effects and the spawning of the line trace. Make sure this is oriented correctly, otherwise the line trace will spawn facing up/down and the weapon will not be usable. Can be debugged with `bShowDebug` (will draw the path of the line traces.
 
-* `FVector traceStart;`
+* `FVector traceStart;` - Internal variable determined from the transform of the socket defined by `muzzleSocketName`
 
-* `FRotator traceStartRotation;`
+* `FRotator traceStartRotation;` - Internal variable defined by the rotation of the socket `muzzleSocketName`
 
-* `FVector traceDirection;`
+* `FVector traceDirection;` - Internal variable calculated from `traceStartRotation`
 
-* `FVector traceEnd;`
+* `FVector traceEnd;` - Internal variable calculated from `traceDirection`, `lengthMultiplier` and `traceStart`, determines the end point of the line trace.
 
-* `float lengthMultiplier;`
+* `float lengthMultiplier;` - `lengthMultiplier` determines the range of the weapon (or the length of the ray trace used to deal damage). Typically, this is set to an arbitrarily large value, but can also be set to low values if you'd like to limit the range of your weapons in any way. Set in Blueprint.
 
-* `FCollisionQueryParams queryParams;`
+* `FCollisionQueryParams queryParams;` - An internal variable that's passed in to the `LineTraceByChannel` function.
 
-* `FHitResult hit;`
+* `FHitResult hit;` - A struct that contains details about the hit point of the line trace. We use it to obtain information such as the actor hit by the line trace (to apply damage) or the hit physical material (to determine the damage multiplier and hit particles).
 
-* `float baseDamage;`
+* `float baseDamage;` - The base amount of damage that the weapon deals without any modifiers applied. Set in Blueprint.
 
-* `float headshotMultiplier;`
+* `float headshotMultiplier;` - The multiplier applied to the weapon when `headshotDamageSurface` is hit. Set in Blueprint
 
-* `float finalDamage;`
+* `float finalDamage;` - Internal variable used to keep track of the final damage value.
 
-* `TSubclassOf<UDamageType> damageType;`
+* `TSubclassOf<UDamageType> damageType;` - The damage type used in the `ApplyPointDamage` function within `Fire`. Set in Blueprint.
 
-* `UPhysicalMaterial* normalDamageSurface;`
+* `UPhysicalMaterial* normalDamageSurface;` - The physical material for the normal damage surface. Set in Blueprint.
 
-* `UPhysicalMaterial* headshotDamageSurface;`
+* `UPhysicalMaterial* headshotDamageSurface;` - The physical material for the headshot damage surface (leads to damage being multiplied by `headshotMultiplier`). Set in Blueprint.
 
-* `UPhysicalMaterial* groundSurface;`
+* `UPhysicalMaterial* groundSurface;` - The physical material for the ground (leads to alternative hit particle effects being played). Set in Blueprint.
 
-* `UPhysicalMaterial* rockSurface;`
+* `UPhysicalMaterial* rockSurface;` - The physical material for rocks (leads to alternative hit particle effects being played). Set in Blueprint.
 
-* `UNiagaraSystem* enemyHitEffect;`
+* `UNiagaraSystem* enemyHitEffect;` - A reference to the niagara particle system to be played when an enemy is hit (`normalDamageSurface` and `headshotDamageSurface`). Set in Blueprint.
 
-* `UNiagaraSystem* groundHitEffect;`
+* `UNiagaraSystem* groundHitEffect;` - A reference to the niagara particle system to be played when the ground is hit (`groundSurface`). Set in Blueprint.
 
-* `UNiagaraSystem* rockHitEffect;`
+* `UNiagaraSystem* rockHitEffect;` - A reference to the niagara particle system to be played when a rock is hit (`rockSurface`). Set in Blueprint.
 
-* `UNiagaraSystem* defaultHitEffect;`
+* `UNiagaraSystem* defaultHitEffect;` - A reference to the niagara particle system to be played when no defined physical material is hit. Set in Blueprint.
 
-* `float animTime;`
+* `float animTime;` - An internal variable used to store the amount of time a reloading animation takes, so that we can refill the ammunition variables as soon as it has finished.
 
-* `bool bWaitForAnim;`
+* `bool bWaitForAnim;` - `bWaitForAnim` determines whether or not we wait for an animation to finish during the firing process. This can be used, for example, for sniper rifles which use a bolt to chamber new bullets. In this situation the firing animation would include the character firing the weapon, then pulling back the bolt and chambering another round. If `bWaitForAnim` is checked, the player would only be able to fire the weapon after this animation finishes. Set in Blueprint.
 
-* `UAnimMontage* fireMontage;`
+* `UAnimMontage* fireMontage;` - The animation montage that plays on the weapon every time it is fired. This can be something like the bolt sliding back and then forwards, or the bob of certain loose elements of the weapon. Set in Blueprint.
 
-* `UAnimMontage* reloadMontage;`
+* `UAnimMontage* reloadMontage;` - The animation montage that plays every time the weapon is reloaded with a bullet in the chamber (and hence a bullet does not have to be chambered). Set in Blueprint.
 
-* `UAnimMontage* emptyReloadMontage;`
+* `UAnimMontage* emptyReloadMontage;` - The animation montage that plays every time the weapon is reloaded from being fully empty. Set in Blueprint.
 
-* `float weaponDegredationRate;`
+* `float weaponDegredationRate;` - The amount of damage dealt to a weapon every time it is fired. Set in Blueprint.
 
-* `FTimerHandle shotDelay;`
+* `FTimerHandle shotDelay;` - Timer handle used to handle automatic firing. 
 
-* `FTimerHandle animationWaitDelay;`
+* `FTimerHandle animationWaitDelay; - Timer handle used to handle allowing the player to fire again if `bWaitForAnim` is set to `true`.
 
-* `FTimerHandle reloadingDelay;`
+* `FTimerHandle reloadingDelay;`- Timer handle used to handle the delay between the `Reload` function and `UpdateAmmo`
 
 
 ***
