@@ -1,6 +1,6 @@
-## Blueprint Quick Start Guide
+## Quick Start Guide
 
-Welcome to the Blueprint Quick Start Guide! If you're trying to use Project Isolation assets in a project created as BP Only, or are unfamiliar with C++, but wish to use the C++ assets from this repo, fear not! All of Project Isolation is designed with Blueprint interfacing in mind - all the values you'd ever need to tweak are exposed and editable in Blueprint classes.
+Welcome to the Quick Start Guide! If you're trying to use Project Isolation assets in a project created as BP Only, or are unfamiliar with C++, but wish to use the C++ assets from this repo, fear not! All of Project Isolation is designed with Blueprint interfacing in mind - all the values you'd ever need to tweak are exposed and editable in Blueprint classes.
 
 To get started with Project Isolation you'll need the following:
 * A recent release of Unreal Engine 4 (the project is built on 4.27 - it may work with other versions but I'd recommend sticking to 4.27, just to be sure)
@@ -28,4 +28,34 @@ Now, if you open your project, you should see, well, nothing yet :p We need to s
 
 Finally, it's time to set up your inputs.
 
-Have fun!
+If you're starting from a totally fresh project, you can go ahead and use `DefaultInput.ini` in `isolation-game/Isolation`. This contains all of the inputs I've set in my project file, and is plug-and play with the rest of the provided code. If not, you'll have to set up the following input:
+
+Axes:
+
+* MoveForward
+
+* MoveRight
+
+* LookUp
+
+* LookRight
+
+Actions:
+
+* Crouch
+
+* Sprint
+
+* Jump
+
+* PrimaryWeapon
+
+* SecondaryWeapon
+
+* Fire
+
+* Reload
+
+Note that these are case-sensitive, as they correlate to our input mappings within `SCharacter`. You can of course change these, and choose whatever actual inputs you'd like to correlate to the mappings.
+
+Well, that's it, have fun!
