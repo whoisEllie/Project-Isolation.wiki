@@ -10,12 +10,12 @@ Welcome to the class overview for project isolation! This is a set of documents 
 
 * [SCharacterController](https://github.com/whoisEllie/isolation-game/wiki/SCharacterController-class-overview)
 
-* [SInteractedActor]
+* [SInteractedActor](https://github.com/whoisEllie/isolation-game/wiki/SInteractedActor-class-overview)
 
-* [SInteractionActor]
+* [SInteractionActor](https://github.com/whoisEllie/isolation-game/wiki/SInteractionActor-class-overview)
 
-* [SInteractInterface]
+* [SInteractInterface](https://github.com/whoisEllie/isolation-game/wiki/SInteractInterface-class-overview)
 
-* [SAmmoPickup]
+* [SAmmoPickup](https://github.com/whoisEllie/isolation-game/wiki/SAmmoPickup-class-overview)
 
-* [SWeaponPickup]
+* [SWeaponPickup](https://github.com/whoisEllie/isolation-game/wiki/SWeaponPickup-class-overview)
