@@ -66,6 +66,7 @@
 
 * `float crouchMovementSpeed;` - `crouchMovementSpeed` is the movement speed of the player while in the crouching state. Set in Blueprints.
 
+***
 ### Uses
 
 The use for `SCharacter` is pretty clear - it's the foundation upon which we build our entire game. Within it, we handle all of our inputs, passing them through to various sub-classes, such as `SWeaponBase`. It also logically follows that this is where all of our movement and camera control code is stored and executed. If you wish to modify movement, I would recommend implementing your changes here. Anything else though, such as modifications to how weapons work, or any additional functionality such as a shield system akin to Halo should preferably be implemented in a separate actor and then attached to `SCharacter`.
