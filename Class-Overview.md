@@ -9,3 +9,13 @@ Welcome to the class overview for project isolation! This is a set of documents 
 * [SWeaponBase](https://github.com/whoisEllie/isolation-game/wiki/SWeaponBase-class-overview)
 
 * [SCharacterController](https://github.com/whoisEllie/isolation-game/wiki/SCharacterController-class-overview)
+
+* [SInteractedActor]
+
+* [SInteractionActor]
+
+* [SInteractInterface]
+
+* [SAmmoPickup]
+
+* [SWeaponPickup]
